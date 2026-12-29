@@ -108,6 +108,8 @@ const runTests = (bug, words = []) => {
       cwd: copy,
       encoding: "utf8",
       timeout: 150_000,
+      // A bug that breaks many tests prints 3 MB, and Node ends a program after one.
+      maxBuffer: 64 * 1024 * 1024,
     },
   );
 
