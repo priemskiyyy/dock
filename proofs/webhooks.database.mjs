@@ -18,7 +18,7 @@ const ask = async (url, question) => {
 export const createTables = (url) =>
   ask(url, async (sql) => {
     // What was committed is still there after a crash, as in production. Our servers for tests do not promise it.
-    await sql`alter role relay set synchronous_commit = on`;
+    await sql`alter role dock set synchronous_commit = on`;
     await sql.unsafe(schema);
     await sql`create table written (id serial primary key, text text not null)`;
   });

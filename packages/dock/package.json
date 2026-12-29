@@ -17,14 +17,14 @@
   ],
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/priemskiyyy/relay",
+  "homepage": "https://github.com/priemskiyyy/dock",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/priemskiyyy/relay.git",
+    "url": "git+https://github.com/priemskiyyy/dock.git",
     "directory": "packages/dock"
   },
   "bugs": {
-    "url": "https://github.com/priemskiyyy/relay/issues"
+    "url": "https://github.com/priemskiyyy/dock/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -113,9 +113,9 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/relay": "workspace:^"
+    "@priemskiyyy/relay": "^0.1.0"
   },
   "devDependencies": {
-    "@priemskiyyy/relay": "workspace:*"
+    "@priemskiyyy/relay": "^0.1.0"
   }
 }

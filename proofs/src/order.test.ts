@@ -2,9 +2,9 @@ import { dock, follow } from "@priemskiyyy/dock";
 import type { Note } from "@priemskiyyy/dock";
 import { whatsapp } from "@priemskiyyy/dock/whatsapp";
 import { Relay } from "@priemskiyyy/relay";
+import { pg } from "@priemskiyyy/relay-postgres/pg";
 import { Pool } from "pg";
-import { createDatabase } from "src/testing/createDatabase.fixture";
-import { pg } from "src/utils/pg";
+import { createDatabase } from "src/createDatabase.fixture";
 import { expect, test } from "vitest";
 import { z } from "zod";
 

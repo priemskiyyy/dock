@@ -11,7 +11,7 @@ export const createDatabase = async (name: string) => {
 
   const url = new URL(server);
 
-  const database = `relay_test_${name}`;
+  const database = `dock_test_${name}`;
 
   url.pathname = `/${database}`;
 

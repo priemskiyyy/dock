@@ -21,7 +21,7 @@ const docker = (...words) =>
 const startSvix = async () => {
   const server = await startPostgres();
   const port = await findPort();
-  const name = `relay-svix-${process.pid}`;
+  const name = `dock-svix-${process.pid}`;
 
   const settings = {
     SVIX_DB_DSN: server.url,

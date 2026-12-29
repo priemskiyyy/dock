@@ -2,9 +2,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { dock, follow } from "@priemskiyyy/dock";
 import { stripe } from "@priemskiyyy/dock/stripe";
 import { Relay } from "@priemskiyyy/relay";
+import { pg } from "@priemskiyyy/relay-postgres/pg";
 import { Pool } from "pg";
-import { createDatabase } from "src/testing/createDatabase.fixture";
-import { pg } from "src/utils/pg";
+import { createDatabase } from "src/createDatabase.fixture";
 import { z } from "zod";
 
 const WORKERS = 4;

@@ -12,11 +12,11 @@ import { telegram } from "@priemskiyyy/dock/telegram";
 import { twilio } from "@priemskiyyy/dock/twilio";
 import { whatsapp } from "@priemskiyyy/dock/whatsapp";
 import { Relay } from "@priemskiyyy/relay";
+import { pg } from "@priemskiyyy/relay-postgres/pg";
 import fc from "fast-check";
 import { Pool } from "pg";
 import { breakJson } from "src/breakJson.fixture";
-import { createDatabase } from "src/testing/createDatabase.fixture";
-import { pg } from "src/utils/pg";
+import { createDatabase } from "src/createDatabase.fixture";
 import { expect, test } from "vitest";
 import { z } from "zod";
 

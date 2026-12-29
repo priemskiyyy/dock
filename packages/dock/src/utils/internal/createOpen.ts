@@ -9,7 +9,7 @@ import { toSearch } from "src/utils/internal/toSearch";
 
 type Door = (request: Request) => Promise<Response>;
 
-/** The doors, `again`, and for the command of `@priemskiyyy/relay-cli` who the senders are. */
+/** The doors, `again`, and for the command of `@priemskiyyy/dock-cli` who the senders are. */
 export const createOpen =
   (senders: Senders, place: DockPlace) =>
   <Transaction>(tools: PartTools<Transaction>) => {
