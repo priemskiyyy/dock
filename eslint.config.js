@@ -205,8 +205,8 @@ export default tseslint.config(
         reexport,
         oneExport,
         foreign(
-          "^(src\\u002F|@priemskiyyy\\u002Frelay(\\u002Ftesting)?$)",
-          "Dock depends on Relay and nothing else.",
+          "^(src\\u002F|@priemskiyyy\\u002F(noon|relay(\\u002Ftesting)?)$)",
+          "Dock depends on Relay and nothing else. Noon is bundled into it.",
         ),
       ],
     },
@@ -226,8 +226,8 @@ export default tseslint.config(
         reexport,
         oneExport,
         foreign(
-          "^(src\\u002F|node:|@priemskiyyy\\u002F(relay|dock(\\u002F\\w+)?)$)",
-          "The command depends on Node, Relay and Dock.",
+          "^(src\\u002F|node:|@priemskiyyy\\u002F(noon|relay|dock(\\u002F\\w+)?)$)",
+          "The command depends on Node, Relay and Dock. Noon is bundled into it.",
         ),
       ],
     },

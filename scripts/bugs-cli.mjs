@@ -366,8 +366,8 @@ export const CLI_BUGS = [
   {
     name: "cli: again: a day that is none is another one",
     file: inside("utils/internal/readSince"),
-    find: "date.toISOString().startsWith(day)",
-    plant: "day.length > 0",
+    find: "is.day(day)",
+    plant: "day !== undefined",
   },
   {
     name: "cli: again: nobody was asked, and all is well",

@@ -261,6 +261,9 @@ importers:
       '@priemskiyyy/dock':
         specifier: workspace:*
         version: link:../dock
+      '@priemskiyyy/noon':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@priemskiyyy/relay':
         specifier: ^0.1.0
         version: 0.1.0
@@ -270,6 +273,9 @@ importers:
 
   packages/dock:
     devDependencies:
+      '@priemskiyyy/noon':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@priemskiyyy/relay':
         specifier: ^0.1.0
         version: 0.1.0
@@ -413,6 +419,9 @@ packages:
 
   '@oxc-project/types@0.164.0':
     resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+
+  '@priemskiyyy/noon@0.1.0':
+    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
   '@priemskiyyy/relay-effect@0.1.0':
     resolution: {integrity: sha512-pQFzN0uCcNQHCd7/0NJ7iZLyeXqXRfBXo/coA7H7fauL9LxIE1HlNHLZ0fZU6mLCJIj2acNIXN6+8rAH7oF85w==}
@@ -1838,6 +1847,8 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@oxc-project/types@0.164.0': {}
+
+  '@priemskiyyy/noon@0.1.0': {}
 
   '@priemskiyyy/relay-effect@0.1.0(@priemskiyyy/relay@0.1.0)(effect@4.2.2)':
     dependencies:

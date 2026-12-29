@@ -2,7 +2,8 @@
 
 ## @priemskiyyy/dock 0.1.1 - 2026-12-30
 
-- Dock has a repository of its own, <https://github.com/priemskiyyy/dock>. It was in the one of Relay before. Only the links of the package change.
+- Dock has a repository of its own, <https://github.com/priemskiyyy/dock>. It was in the one of Relay before.
+- Durations such as `keep` are read by [Noon](https://github.com/priemskiyyy/noon), as in Relay. It is bundled, so there is still nothing else to install.
 
 ## @priemskiyyy/dock-cli 0.1.0 - 2026-12-30
 

@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@priemskiyyy/dock": "workspace:*",
+    "@priemskiyyy/noon": "^0.1.0",
     "@priemskiyyy/relay": "^0.1.0",
     "@types/bun": "1.5.0"
   }
