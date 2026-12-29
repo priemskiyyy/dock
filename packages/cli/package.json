@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/dock-cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The dock command: send a signed webhook to your server on this machine, or thousands of them, learn a schema from real events, and see what you wait for in vain.",
   "keywords": [
     "cli",
