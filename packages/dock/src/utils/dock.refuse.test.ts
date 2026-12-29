@@ -93,6 +93,11 @@ describe("a request that is refused", () => {
       pull: (controller) => {
         count.pulled += 1;
         controller.enqueue(new Uint8Array(1_000));
+
+        // Whoever reads on would do it for ever, and no timeout of a test gets a turn. So it ends here, at twice the limit.
+        if (count.pulled === 20) {
+          controller.close();
+        }
       },
     });
 
@@ -103,8 +108,12 @@ describe("a request that is refused", () => {
       new Request("http://localhost/webhooks", init),
     );
 
+    expect(
+      count.pulled,
+      "Dock read on after the limit of 10,000 bytes, and has to stop there",
+    ).toBeLessThan(20);
+
     expect(status).toBe(413);
-    expect(count.pulled).toBeLessThan(20);
   });
 
   test("a stream that uses the same piece of memory again and again is read right", async () => {
