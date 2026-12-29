@@ -61,7 +61,7 @@ const { stories } = await anyOrder(start, {
 | Package                                 | What it is                                                                                                                                                      |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`@priemskiyyy/dock`](packages/dock)    | Webhooks among your jobs, from eleven senders and from any other. No runtime dependencies. `/testing` has `anyOrder`, `storm`, `createWebhook` and `testSender` |
-| [`@priemskiyyy/dock-cli`](packages/cli) | The command `dock`: `send`, `storm`, `learn`, `check` and `again`. Not released yet                                                                             |
+| [`@priemskiyyy/dock-cli`](packages/cli) | The command `dock`: `send`, `storm`, `learn`, `check` and `again`                                                                                               |
 
 ## License
 

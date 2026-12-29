@@ -2,8 +2,6 @@
 
 The command `dock` for [Dock](https://github.com/priemskiyyy/dock): it sends signed webhooks to your server on this machine, learns a schema from real events, and says what you wait for in vain.
 
-**Not released yet.**
-
 No runtime dependencies besides Dock, ESM only.
 
 Write a `relay.config.ts` beside your `package.json`:
