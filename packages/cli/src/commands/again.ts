@@ -5,7 +5,7 @@ import { readWebhooks } from "src/utils/internal/readWebhooks";
 
 /** After a long outage: asks for all that never came, and looks at everybody. */
 export const again: Command = {
-  usage: "hooks again [--since <3d>]",
+  usage: "again [--since <3d>]",
   about:
     "Looks at everybody you follow, and with `--since` asks for events that never came",
   run: async (args, { load }) => {

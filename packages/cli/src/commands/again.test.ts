@@ -2,7 +2,7 @@ import { dock } from "@priemskiyyy/dock";
 import { github } from "@priemskiyyy/dock/github";
 import { Relay } from "@priemskiyyy/relay";
 import { memory } from "@priemskiyyy/relay/testing";
-import { createShop } from "src/hooks/shop.fixture";
+import { createShop } from "src/commands/shop.fixture";
 import { createTerminal } from "src/utils/internal/createTerminal";
 import { runCli } from "src/utils/runCli";
 import { expect, test } from "vitest";
@@ -12,7 +12,7 @@ const HOUR = 3_600_000;
 /** Types it in a shop, and answers with the times from which on Stripe was asked for what is missing. */
 const typeAgain = async (...words: string[]) => {
   const { run, relay } = createShop();
-  const said = await run("hooks", "again", ...words);
+  const said = await run("again", ...words);
   const asked: number[] = [];
 
   const worker = relay.worker({
@@ -84,7 +84,7 @@ test("nobody has a list that could be asked", async () => {
   const relay = new Relay({ store: memory(), jobs });
   const lines: string[] = [];
 
-  const code = await runCli(["hooks", "again", "--since", "3d"], {
+  const code = await runCli(["again", "--since", "3d"], {
     ...createTerminal(".", () => {}),
     say: (line) => lines.push(line),
     load: async () => ({ relay }),

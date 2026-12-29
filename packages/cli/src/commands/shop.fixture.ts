@@ -97,7 +97,7 @@ export const createShop = ({
 
   const asked: string[] = [];
 
-  /** Types `relay ...`, and answers with all that it wrote. */
+  /** Types `dock ...`, and answers with all that it wrote. */
   const run = async (...words: string[]) => {
     const lines: string[] = [];
 
@@ -108,7 +108,6 @@ export const createShop = ({
     const code = await runCli(words, {
       say: write,
       complain: write,
-      question: null,
       load: async () => config,
       read: async (file) => files[file] ?? input,
       lookup: async () => addresses,

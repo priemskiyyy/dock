@@ -1,12 +1,12 @@
 import { setImmediate } from "node:timers/promises";
-import { createShop } from "src/hooks/shop.fixture";
+import { createShop } from "src/commands/shop.fixture";
 import { expect, test } from "vitest";
 import { z } from "zod";
 
 const input = JSON.stringify({ customer: "cus_1", total: 5 });
 
 const args = [
-  ...["hooks", "storm", "stripe", "invoice.paid", "-", "--json"],
+  ...["storm", "stripe", "invoice.paid", "-", "--json"],
   ...["--events", "40", "--times", "3", "--forged", "10", "--at-once", "7"],
 ];
 
@@ -38,7 +38,7 @@ test("speaks to a person too", async () => {
   const { run } = createShop({ input });
 
   const { isOk, output } = await run(
-    ...["hooks", "storm", "stripe", "invoice.paid", "-", "--events", "5"],
+    ...["storm", "stripe", "invoice.paid", "-", "--events", "5"],
   );
 
   expect(isOk).toBe(true);
@@ -155,7 +155,7 @@ test("many events about one customer are one look, and that is right", async () 
 
   const { ok, real } = read(
     await run(
-      ...["hooks", "storm", "stripe", "customer.subscription.updated", "-"],
+      ...["storm", "stripe", "customer.subscription.updated", "-"],
       ...["--json", "--events", "20"],
     ),
   );

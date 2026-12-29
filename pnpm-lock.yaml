@@ -227,6 +227,9 @@ importers:
       '@priemskiyyy/dock':
         specifier: workspace:*
         version: link:../../packages/dock
+      '@priemskiyyy/dock-cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@priemskiyyy/relay':
         specifier: ^0.1.0
         version: 0.1.0
@@ -252,6 +255,18 @@ importers:
       '@hono/node-server':
         specifier: 2.2.0
         version: 2.2.0(hono@5.0.5)
+
+  packages/cli:
+    devDependencies:
+      '@priemskiyyy/dock':
+        specifier: workspace:*
+        version: link:../dock
+      '@priemskiyyy/relay':
+        specifier: ^0.1.0
+        version: 0.1.0
+      '@types/bun':
+        specifier: 1.5.0
+        version: 1.5.0
 
   packages/dock:
     devDependencies:
@@ -536,6 +551,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@types/bun@1.5.0':
+    resolution: {integrity: sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -843,6 +861,9 @@ packages:
 
   buffer-equal-constant-time@1.0.1:
     resolution: {integrity: sha512-zRpUiDwd/xk6ADqPMATG8vc9VPrkck7T07OIx0gnjmJAnHnTVXNQG3vfvWNuiZIkwu9KrKdA1iJKfsfTVxE6NA==}
+
+  bun-types@1.5.0:
+    resolution: {integrity: sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w==}
 
   cac@7.1.1:
     resolution: {integrity: sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw==}
@@ -1889,6 +1910,10 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
+  '@types/bun@1.5.0':
+    dependencies:
+      bun-types: 1.5.0
+
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
@@ -2150,6 +2175,11 @@ snapshots:
       balanced-match: 4.0.4
 
   buffer-equal-constant-time@1.0.1: {}
+
+  bun-types@1.5.0:
+    dependencies:
+      '@types/node': 26.6.12
+      undici-types: 8.9.0
 
   cac@7.1.1: {}
 

@@ -1,10 +1,10 @@
-import { createShop } from "src/hooks/shop.fixture";
+import { createShop } from "src/commands/shop.fixture";
 import { expect, test } from "vitest";
 
 const url = "https://shop.example/webhooks";
 
 const check = (sender: string, input: unknown) =>
-  createShop({ input: JSON.stringify(input) }).run("hooks", "check", sender);
+  createShop({ input: JSON.stringify(input) }).run("check", sender);
 
 test("all that you listen to is switched on", async () => {
   expect(

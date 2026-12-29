@@ -8,11 +8,11 @@ import { listSwitchedOn } from "src/utils/internal/listSwitchedOn";
 import { readSamples } from "src/utils/internal/readSamples";
 import { readWebhooks } from "src/utils/internal/readWebhooks";
 
-const usage = "hooks check <sender> [file]";
+const usage = "check <sender> [file]";
 
 const HOW = [
-  "At Stripe: stripe webhook_endpoints list --live | relay hooks check stripe",
-  "At GitHub: gh api repos/you/app/hooks | relay hooks check github",
+  "At Stripe: stripe webhook_endpoints list --live | dock check stripe",
+  "At GitHub: gh api repos/you/app/hooks | dock check github",
 ];
 
 /** Compares what you listen to with what the sender has switched on. */
@@ -26,7 +26,7 @@ export const check: Command = {
     const [name, file = "-", ...rest] = positionals;
 
     if (name === undefined || rest.length > 0) {
-      throw new CommandError(`write \`relay ${usage}\`.`, { next: HOW });
+      throw new CommandError(`write \`dock ${usage}\`.`, { next: HOW });
     }
 
     const { events, follow } = findSender(readWebhooks(await load()), name);

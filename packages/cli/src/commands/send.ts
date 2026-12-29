@@ -13,7 +13,7 @@ import { readDraft } from "src/utils/internal/readDraft";
 import { readWebhooks } from "src/utils/internal/readWebhooks";
 
 const usage =
-  "hooks send <sender> <type> <file> [--envelope <file>] [--to <address>] [--id <id>]";
+  "send <sender> <type> <file> [--envelope <file>] [--to <address>] [--id <id>]";
 
 const describeAnswer = ({ status, answer, reason }: Delivered) => {
   if (status === null) {
@@ -52,7 +52,7 @@ export const send: Command = {
       file === undefined ||
       rest.length > 0
     ) {
-      throw new CommandError(`write \`relay ${usage}\`.`);
+      throw new CommandError(`write \`dock ${usage}\`.`);
     }
 
     const webhooks = readWebhooks(await terminal.load());

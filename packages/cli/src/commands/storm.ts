@@ -18,7 +18,7 @@ import { toPercentile } from "src/utils/internal/toPercentile";
 import { toSummary } from "src/utils/internal/toSummary";
 
 const usage =
-  "hooks storm <sender> <type> <file> [--envelope <file>] [--to <address>] [--events 1000] [--times 2] [--forged 50] [--at-once 50]";
+  "storm <sender> <type> <file> [--envelope <file>] [--to <address>] [--events 1000] [--times 2] [--forged 50] [--at-once 50]";
 
 const toTime = (milliseconds: number) => `${milliseconds.toFixed(1)} ms`;
 
@@ -49,7 +49,7 @@ export const storm: Command = {
       file === undefined ||
       rest.length > 0
     ) {
-      throw new CommandError(`write \`relay ${usage}\`.`);
+      throw new CommandError(`write \`dock ${usage}\`.`);
     }
 
     const events = readCount(values.events, { option: "events", usual: 1_000 });

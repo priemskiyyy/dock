@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@priemskiyyy/dock": "workspace:*",
+    "@priemskiyyy/dock-cli": "workspace:*",
     "@priemskiyyy/relay": "^0.1.0",
     "@priemskiyyy/relay-effect": "^0.1.0",
     "@priemskiyyy/relay-postgres": "^0.1.0",

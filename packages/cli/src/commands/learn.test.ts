@@ -1,5 +1,5 @@
 import { runInNewContext } from "node:vm";
-import { createShop } from "src/hooks/shop.fixture";
+import { createShop } from "src/commands/shop.fixture";
 import { expect, test } from "vitest";
 import { z } from "zod";
 
@@ -20,9 +20,7 @@ const learn = async (input: unknown, ...more: string[]) => {
   const text = typeof input === "string" ? input : JSON.stringify(input);
   const { run } = createShop({ input: text });
 
-  const { output } = await run(
-    ...["hooks", "learn", "invoice.paid", "--json", ...more],
-  );
+  const { output } = await run(...["learn", "invoice.paid", "--json", ...more]);
 
   return z
     .object({ ok: z.boolean(), code: z.string(), next: z.array(z.string()) })
@@ -165,7 +163,7 @@ test("events of Twilio, which come as a list", async () => {
   const event = { specversion: "1.0", id: "EZ1", source: "/AC1", type, data };
 
   const { run } = createShop({ input: JSON.stringify([event, event]) });
-  const { output } = await run("hooks", "learn", type, "--only", "errorCode");
+  const { output } = await run("learn", type, "--only", "errorCode");
 
   expect(output).toContain(`"${type}": z.object({`);
   expect(output).toContain("errorCode: z.number()");
@@ -211,7 +209,7 @@ test.each([[[]], [""]])("nothing in %j", async (input) => {
   const text = JSON.stringify(input);
   const { run } = createShop({ input: input === "" ? "" : text });
 
-  expect((await run("hooks", "learn", "invoice.paid")).isOk).toBe(false);
+  expect((await run("learn", "invoice.paid")).isOk).toBe(false);
 });
 
 test("writes what stands around the events, when you ask for that", async () => {
@@ -230,7 +228,7 @@ test("nothing stands around what is only the data, and around the events of some
   const { run } = createShop({ input });
 
   const { code, output } = await run(
-    ...["hooks", "learn", "invoice.paid", "--envelope"],
+    ...["learn", "invoice.paid", "--envelope"],
   );
 
   expect(code).toBe(2);
@@ -239,7 +237,7 @@ test("nothing stands around what is only the data, and around the events of some
   const issue = { type: "Issue", action: "create", data: { title: "x" } };
   const other = createShop({ input: JSON.stringify(issue) });
 
-  expect(
-    await other.run("hooks", "learn", "Issue.create", "--envelope"),
-  ).toMatchObject({ code: 2 });
+  expect(await other.run("learn", "Issue.create", "--envelope")).toMatchObject({
+    code: 2,
+  });
 });

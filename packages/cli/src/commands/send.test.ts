@@ -3,14 +3,14 @@ import { twilio } from "@priemskiyyy/dock/twilio";
 import { whatsapp } from "@priemskiyyy/dock/whatsapp";
 import { Relay } from "@priemskiyyy/relay";
 import { memory } from "@priemskiyyy/relay/testing";
-import { createShop } from "src/hooks/shop.fixture";
+import { createShop } from "src/commands/shop.fixture";
 import { createTerminal } from "src/utils/internal/createTerminal";
 import { runCli } from "src/utils/runCli";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
 
 const paid = JSON.stringify({ customer: "cus_1", total: 5 });
-const args = ["hooks", "send", "stripe", "invoice.paid", "-"];
+const args = ["send", "stripe", "invoice.paid", "-"];
 
 test("sends a signed event, and says what became of it", async () => {
   const { run, asked } = createShop({ input: paid });
@@ -68,9 +68,7 @@ test("signs the public address of a sender that wants it, and sends nothing ther
 
   const to = ["--to", "http://localhost:3000/webhooks/twilio"];
 
-  expect(
-    await runCli(["hooks", "send", "twilio", type, "-", ...to], terminal),
-  ).toBe(0);
+  expect(await runCli(["send", "twilio", type, "-", ...to], terminal)).toBe(0);
 
   expect(asked).toEqual(["http://localhost:3000/webhooks/twilio"]);
 });
@@ -121,7 +119,7 @@ test("says of what kind the body is only once, also when the sender says it", as
 
   const to = ["--to", "http://localhost:3000/webhooks/acme"];
 
-  await runCli(["hooks", "send", "acme", "order.paid", "-", ...to], terminal);
+  await runCli(["send", "acme", "order.paid", "-", ...to], terminal);
   expect(kinds).toEqual(["application/cloudevents+json"]);
 });
 
@@ -138,9 +136,7 @@ test("knows what your server reads, also what stands in the type alone", async (
   const { run } = createShop({ input: "{}" });
 
   // The schema of the shop wants the action.
-  expect(
-    (await run("hooks", "send", "github", "issues.opened", "-")).code,
-  ).toBe(0);
+  expect((await run("send", "github", "issues.opened", "-")).code).toBe(0);
 });
 
 test("says when those whom you follow are not in it", async () => {
@@ -148,7 +144,7 @@ test("says when those whom you follow are not in it", async () => {
   const { run } = createShop({ input });
 
   const { code, output } = await run(
-    ...["hooks", "send", "stripe", "customer.subscription.updated", "-"],
+    ...["send", "stripe", "customer.subscription.updated", "-"],
   );
 
   expect(code).toBe(1);
@@ -170,7 +166,7 @@ describe("what stands around an event", () => {
   const sendSlack = async (type: string, json: object) => {
     const { run } = createShop({ input: JSON.stringify(json) });
 
-    return run("hooks", "send", "slack", type, "-");
+    return run("send", "slack", type, "-");
   };
 
   test("comes along with a whole event, as the server reads it", async () => {
@@ -187,7 +183,7 @@ describe("what stands around an event", () => {
       },
     });
 
-    await run("hooks", "send", "slack", "app_mention", "-", "--id", "Ev2");
+    await run("send", "slack", "app_mention", "-", "--id", "Ev2");
 
     // All of it goes there, with the id of this one.
     expect(bodies).toMatchObject([{ ...mention, event_id: "Ev2" }]);
@@ -214,7 +210,7 @@ describe("what stands around an event", () => {
       },
     });
 
-    const words = ["hooks", "send", "shopify", "orders/create", "-"];
+    const words = ["send", "shopify", "orders/create", "-"];
 
     expect(await run(...words, "--envelope", "shop.json")).toMatchObject({
       code: 0,
@@ -239,7 +235,7 @@ describe("what stands around an event", () => {
     });
 
     const slack = await run(
-      ...["hooks", "send", "slack", "app_mention", "-"],
+      ...["send", "slack", "app_mention", "-"],
       ...["--envelope", "text.json"],
     );
 
@@ -249,7 +245,7 @@ describe("what stands around an event", () => {
     );
 
     const github = await run(
-      ...["hooks", "send", "github", "issues.opened", "-"],
+      ...["send", "github", "issues.opened", "-"],
       ...["--envelope", "team.json"],
     );
 
@@ -273,7 +269,7 @@ describe("what stands around an event", () => {
     });
 
     await run(
-      ...["hooks", "storm", "slack", "app_mention", "-"],
+      ...["storm", "slack", "app_mention", "-"],
       ...["--envelope", "team.json"],
     );
 
@@ -329,7 +325,7 @@ test("an event with nothing in its data stays one event", async () => {
     },
   });
 
-  await run("hooks", "send", "clerk", "user.ping", "-");
+  await run("send", "clerk", "user.ping", "-");
 
   expect(bodies).toMatchObject([{ type: "user.ping", data: null }]);
 });
@@ -345,7 +341,7 @@ test("another secret", async () => {
 
 test("nobody listens", async () => {
   const { run } = createShop({ input: "{}" });
-  const { isOk, output } = await run("hooks", "send", "stripe", "plan.x", "-");
+  const { isOk, output } = await run("send", "stripe", "plan.x", "-");
 
   expect(isOk).toBe(false);
   expect(output).toContain(
@@ -435,10 +431,10 @@ test("never follows a redirect, because it may lead to another machine", async (
 });
 
 test.each([
-  [["hooks", "send", "stripe"], "write `relay hooks send <sender>"],
-  [["hooks", "send", "strip", "a", "-"], "There are:\n  stripe\n  github"],
-  [["hooks", "send", "toString", "a", "-"], 'no sender is called "toString"'],
-  [[...args, "--too", "x"], "Write `relay hooks send <sender>"],
+  [["send", "stripe"], "write `dock send <sender>"],
+  [["send", "strip", "a", "-"], "There are:\n  stripe\n  github"],
+  [["send", "toString", "a", "-"], 'no sender is called "toString"'],
+  [[...args, "--too", "x"], "Write `dock send <sender>"],
   [[...args, "--to", "ftp://localhost/"], "is no address"],
   [[...args, "--to", "nonsense"], "is no address"],
 ])("%j is told what is wrong", async (typed, text) => {
@@ -479,7 +475,7 @@ test("many messages in one request of WhatsApp are not one event", async () => {
 
   const code = await runCli(
     [
-      ...["hooks", "send", "whatsapp", "message.text", "a.json"],
+      ...["send", "whatsapp", "message.text", "a.json"],
       ...["--to", "http://localhost:3000/"],
     ],
     {

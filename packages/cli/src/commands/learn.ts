@@ -11,8 +11,7 @@ import { readSamples } from "src/utils/internal/readSamples";
 import { takeFields } from "src/utils/internal/takeFields";
 import { writeSchema } from "src/utils/internal/writeSchema";
 
-const usage =
-  "hooks learn <type> [file ...] [--only <field,field>] [--envelope]";
+const usage = "learn <type> [file ...] [--only <field,field>] [--envelope]";
 
 const isFilled = (event: unknown) =>
   isObject(event) && Object.keys(event).length > 0;
@@ -73,7 +72,7 @@ export const learn: Command = {
     const [type, ...named] = positionals;
 
     if (type === undefined) {
-      throw new CommandError(`write \`relay ${usage}\`.`);
+      throw new CommandError(`write \`dock ${usage}\`.`);
     }
 
     const files = named.length > 0 ? named : ["-"];
@@ -142,7 +141,7 @@ export const learn: Command = {
 
     if (only.length === 0) {
       next.push(
-        `Take only what you use, because every other field can break you one day: relay hooks learn ${type} ${values.envelope ? "--envelope --only account" : "--only id"}`,
+        `Take only what you use, because every other field can break you one day: dock learn ${type} ${values.envelope ? "--envelope --only account" : "--only id"}`,
       );
     }
 
