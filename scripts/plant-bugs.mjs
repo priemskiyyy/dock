@@ -1,0 +1,203 @@
+import { spawn, spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { stripVTControlCharacters } from "node:util";
+import { CLI_BUGS } from "./bugs-cli.mjs";
+import { DOCK_BUGS } from "./bugs-dock.mjs";
+import { workspace } from "./packages.mjs";
+
+// Tests that pass say little when they would pass anyway. This plants one bug after the other in a copy of the workspace, and each of them has to be noticed.
+//
+//   pnpm test:bugs              all of them
+//   pnpm test:bugs planEvent    those with this in the name of their file, or in their own
+
+const WORKERS = 3;
+const [mode, ...rest] = process.argv.slice(2);
+
+const BUGS = [...DOCK_BUGS, ...CLI_BUGS];
+
+const isWanted = ({ file, name }) =>
+  mode === undefined || file.includes(mode) || name.includes(mode);
+
+if (mode !== "--part") {
+  const wanted = BUGS.filter(isWanted);
+
+  if (wanted.length === 0) {
+    console.error(`No bug has "${mode}" in its name.`);
+    process.exit(2);
+  }
+
+  const parts = Array.from({ length: WORKERS }, (_, part) =>
+    spawn(
+      "node",
+      [
+        "scripts/plant-bugs.mjs",
+        // With the number of this run, so that two of them do not share a copy.
+        ...["--part", `${part}`, `${process.pid}`],
+        JSON.stringify(wanted),
+      ],
+      { cwd: workspace, stdio: "inherit" },
+    ),
+  );
+
+  const codes = await Promise.all(
+    parts.map(
+      (part) =>
+        new Promise((resolve) => {
+          part.on("close", resolve);
+        }),
+    ),
+  );
+
+  if (codes.some((code) => code !== 0)) {
+    console.error("Some bugs were not noticed.");
+    process.exit(1);
+  }
+
+  console.log(`All ${wanted.length} planted bugs were noticed.`);
+  process.exit(0);
+}
+
+const [part, run, list] = rest;
+const copy = path.join(workspace, ".artifacts", `bugs-${run}-${part}`);
+
+const mine = JSON.parse(list).filter(
+  (_, index) => index % WORKERS === Number.parseInt(part, 10),
+);
+
+rmSync(copy, { recursive: true, force: true });
+mkdirSync(copy, { recursive: true });
+
+for (const name of [
+  "packages",
+  "package.json",
+  "tsconfig.json",
+  "scripts",
+  "vitest.config.ts",
+]) {
+  // The links inside point at other folders of the workspace, and so do they in the copy.
+  cpSync(path.join(workspace, name), path.join(copy, name), {
+    recursive: true,
+    verbatimSymlinks: true,
+    filter: (file) => !/\/dist$/.test(file),
+  });
+}
+
+symlinkSync(
+  path.join(workspace, "node_modules"),
+  path.join(copy, "node_modules"),
+);
+
+/** The tests of the package that the file belongs to. */
+const findTests = ({ file }) => file.split("/").slice(0, 2).join("/");
+
+/** The tests of this file, and the first one that failed. */
+const runTests = (bug, words = []) => {
+  const { status, error, ...printed } = spawnSync(
+    "node_modules/.bin/vitest",
+    ["run", "--reporter=default", ...words, findTests(bug)],
+    {
+      cwd: copy,
+      encoding: "utf8",
+      timeout: 150_000,
+    },
+  );
+
+  // On GitHub, Vitest prints in colours, and no line begins with what it seems to begin with.
+  const stdout = stripVTControlCharacters(printed.stdout ?? "");
+  const stderr = stripVTControlCharacters(printed.stderr ?? "");
+
+  const [, failed] = /(?:FAIL|×)\s+(.*)/.exec(stdout) ?? [];
+
+  // Only a test that ran and failed has noticed something. A file that does not load has not.
+  if (failed !== undefined && /^\s*Tests\s.*\d failed/m.test(stdout)) {
+    return { kind: "FAILED", by: failed.trim().slice(0, 150) };
+  }
+
+  if (status === 0 && /^\s*Tests\s.*\d passed/m.test(stdout)) {
+    return { kind: "PASSED" };
+  }
+
+  const said = error?.message ?? `${stdout}\n${stderr}`.trim().slice(-600);
+
+  return { kind: "BROKEN", said };
+};
+
+/** Stops at the first test that fails. Now and then Vitest stops before that one has said its name, and its summary knows only those that passed. So a whole run has the last word. */
+const runUntilFailure = (bug) => {
+  const answer = runTests(bug, ["--bail=1"]);
+
+  if (answer.kind === "FAILED") {
+    return answer;
+  }
+
+  return runTests(bug);
+};
+
+const missed = [];
+
+// Without a bug they have to pass, or a failure says nothing about the bug.
+for (const tests of new Set(mine.map(findTests))) {
+  const answer = runTests(mine.find((bug) => findTests(bug) === tests));
+
+  if (answer.kind !== "PASSED") {
+    console.error(`${tests} fails without a bug, too.`, answer);
+    rmSync(copy, { recursive: true, force: true });
+    process.exit(1);
+  }
+}
+
+for (const bug of mine) {
+  const { file, find, plant, name } = bug;
+  const target = path.join(copy, file);
+
+  if (!existsSync(target)) {
+    missed.push(`${file} is not there: ${name}`);
+    continue;
+  }
+
+  const source = readFileSync(target, "utf8");
+
+  if (source.split(find).length !== 2) {
+    missed.push(`${file} does not have this exactly once: ${find}`);
+    continue;
+  }
+
+  writeFileSync(
+    target,
+    source.replace(find, () => plant),
+  );
+
+  const answer = runUntilFailure(bug);
+
+  writeFileSync(target, source);
+
+  if (answer.kind === "FAILED") {
+    console.log(`noticed ${name}\n          by ${answer.by}`);
+    continue;
+  }
+
+  if (answer.kind === "BROKEN") {
+    missed.push(`No test failed, but this: ${name} (${file})\n${answer.said}`);
+    console.log(`BROKEN  ${name}`);
+    continue;
+  }
+
+  missed.push(`Nobody noticed: ${name} (${file})`);
+  console.log(`MISSED  ${name}`);
+}
+
+rmSync(copy, { recursive: true, force: true });
+
+if (missed.length > 0) {
+  console.error(missed.join("\n"));
+  process.exit(1);
+}
