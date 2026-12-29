@@ -269,6 +269,13 @@ try {
       assert(files.includes(required), `${manifest.name} ships no ${required}`);
     }
 
+    // MIT asks for the notice in every copy.
+    assert(
+      files.includes("dist/noon/LICENSE") ||
+        manifest.devDependencies["@priemskiyyy/noon"] === undefined,
+      `${manifest.name} bundles Noon without its license`,
+    );
+
     assert.deepEqual(
       files.filter((file) => file.includes("node_modules")),
       [],

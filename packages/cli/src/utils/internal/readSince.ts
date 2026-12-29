@@ -1,31 +1,15 @@
+import { is, ms } from "@priemskiyyy/noon";
 import { CommandError } from "src/utils/internal/CommandError";
 
-const UNITS: { [unit: string]: number } = {
-  m: 60_000,
-  h: 3_600_000,
-  d: 86_400_000,
-};
-
-const DAY = /^\d{4}-\d{2}-\d{2}(?=T.|$)/;
-
-/** For JavaScript the 31st of February is a day in March. */
-const isDay = (day: string) => {
-  const date = new Date(day);
-
-  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(day);
-};
-
 const toMoment = (text: string, now: number) => {
-  const [, amount = "", unit = ""] = /^(\d+)([mhd])$/.exec(text) ?? [];
-  const length = UNITS[unit];
-
-  if (length !== undefined) {
-    return now - Number.parseInt(amount, 10) * length;
+  if (is.duration(text)) {
+    return now - ms(text);
   }
 
-  const [day] = DAY.exec(text) ?? [];
+  const [, day] = /^([\d-]+)(?:T.+)?$/.exec(text) ?? [];
 
-  if (day !== undefined && isDay(day)) {
+  // For JavaScript the 31st of February is a day in March.
+  if (is.day(day)) {
     return Date.parse(text);
   }
 
