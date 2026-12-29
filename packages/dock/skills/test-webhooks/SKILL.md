@@ -6,7 +6,7 @@ metadata:
 sources:
   - src/testing/anyOrder.ts
   - src/testing/storm.ts
-  - priemskiyyy/relay:docs/webhook-testing.md
+  - priemskiyyy/dock:docs/webhook-testing.md
 requires:
   - take-webhooks
 ---
@@ -80,7 +80,7 @@ test("found when it never came", async () => {
 
 ## On a server that runs on this machine
 
-`@priemskiyyy/relay-cli` has the command. It reads `relay.config.ts` beside the `package.json`:
+`@priemskiyyy/dock-cli` has the command `dock`. It reads `relay.config.ts` beside the `package.json`:
 
 ```ts
 export { relay } from "./src/relay";
@@ -89,10 +89,10 @@ export { relay } from "./src/relay";
 export const address = "http://localhost:3000/webhooks";
 ```
 
-Every command answers a program with `--json`, and asks nothing then.
+Every command answers a program with `--json`.
 
-- `relay hooks send stripe invoice.paid ./paid.json`: one signed event through the real door. It says what is wrong and what to do. The file has what stands in the data, or the whole event. When the app asks for an `envelope` and the file has only the data: `--envelope around.json`.
-- `relay hooks storm stripe invoice.paid ./paid.json --events 1000`: copies and forged ones too. Ends with 1 when an event was taken twice or a forged one was believed. The jobs are real, so a worker does them, or they wait in the table.
-- `relay hooks learn invoice.paid ./events.json --only customer,total`: the schema of real events.
+- `dock send stripe invoice.paid ./paid.json`: one signed event through the real door. It says what is wrong and what to do. The file has what stands in the data, or the whole event. When the app asks for an `envelope` and the file has only the data: `--envelope around.json`.
+- `dock storm stripe invoice.paid ./paid.json --events 1000`: copies and forged ones too. Ends with 1 when an event was taken twice or a forged one was believed. The jobs are real, so a worker does them, or they wait in the table.
+- `dock learn invoice.paid ./events.json --only customer,total`: the schema of real events.
 
-Start it from the project (`pnpm exec relay`, `bun run --bun relay`), and never with `npx relay` or `bunx relay`: when it is not installed, they fetch a package of somebody else. It refuses every other machine, and there is no switch for that.
+Start it from the project (`pnpm exec dock`, `bun run --bun dock`), and never with `npx dock` or `bunx dock`: when it is not installed, they fetch a package of somebody else. It refuses every other machine, and there is no switch for that.

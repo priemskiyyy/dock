@@ -34,7 +34,7 @@ The names come from the packages that the senders publish themselves. One that i
 
 ## GitHub tries once
 
-What GitHub cannot deliver, it does not send again, but it does when you ask, for three days. So let a [schedule](jobs.md#without-an-order) ask every hour. It comes through your door like any other, with its signature, and what you have already is a `duplicate`.
+What GitHub cannot deliver, it does not send again, but it does when you ask, for three days. So let a [schedule](https://github.com/priemskiyyy/relay/blob/main/docs/jobs.md#without-an-order) ask every hour. It comes through your door like any other, with its signature, and what you have already is a `duplicate`.
 
 <!-- examples/webhooks/src/redeliver.ts -->
 

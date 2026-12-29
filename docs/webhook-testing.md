@@ -1,6 +1,6 @@
 # Testing webhooks
 
-[`simulate`](testing.md) brings their side, too. `receive` writes the event as they would, signs it, and sends it through the real door. The type and the data are checked by the compiler.
+[`simulate`](https://github.com/priemskiyyy/relay/blob/main/docs/testing.md) brings their side, too. `receive` writes the event as they would, signs it, and sends it through the real door. The type and the data are checked by the compiler.
 
 <!-- examples/webhooks/src/work.test.ts -->
 
@@ -15,7 +15,7 @@ test("one letter for each invoice, however often Stripe tells", async () => {
 });
 ```
 
-The time of a simulation [begins with 2026](testing.md#time), and `Date` is not a part of it.
+The time of a simulation [begins with 2026](https://github.com/priemskiyyy/relay/blob/main/docs/testing.md#time), and `Date` is not a part of it.
 
 What is refused needs a request of your own, because `receive` always signs:
 
@@ -73,7 +73,7 @@ They came like this:
 
 A lost event has two days to be made good. `lost: "7d"` gives it more, and `lost: "never"` leaves these stories out, for events that nobody can ask for later.
 
-With [`tx: "real"`](testing.md#with-your-own-sql) your SQL is told all of this in a real database. `before` comes first in every story, so it empties the tables:
+With [`tx: "real"`](https://github.com/priemskiyyy/relay/blob/main/docs/testing.md#with-your-own-sql) your SQL is told all of this in a real database. `before` comes first in every story, so it empties the tables:
 
 <!-- examples/webhooks/src/database.test.ts -->
 
@@ -111,7 +111,7 @@ await storm(start, {
 
 ## Everything else that can go wrong
 
-[`attack`](testing.md#attack) works here as with any job: a service fails, its answer is lost, the worker dies.
+[`attack`](https://github.com/priemskiyyy/relay/blob/main/docs/testing.md#attack) works here as with any job: a service fails, its answer is lost, the worker dies.
 
 <!-- examples/webhooks/src/work.test.ts -->
 
@@ -172,4 +172,4 @@ The types know nothing about your events here, because your server may be sent w
 
 ## On a server that runs
 
-[`relay hooks send` and `relay hooks storm`](commands.md) sign events and send them to your server on this machine: one, or thousands, with copies and forged ones between them.
+[`dock send` and `dock storm`](commands.md) sign events and send them to your server on this machine: one, or thousands, with copies and forged ones between them.

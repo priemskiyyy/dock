@@ -144,14 +144,14 @@ export const work = ({ stripe, db, mail }: Services): Work => ({
     },
 ```
 
-- A handler gets what your schema read, [all tools of a job](work.md), and `event` with its `id`, `type` and `at`. It may run twice like every job, so give `event.id` to other services as their key. One function for many events is a `Handler` of Relay: `Handler<Invoice, Transaction, { event: EventInfo }>`.
+- A handler gets what your schema read, [all tools of a job](https://github.com/priemskiyyy/relay/blob/main/docs/work.md), and `event` with its `id`, `type` and `at`. It may run twice like every job, so give `event.id` to other services as their key. One function for many events is a `Handler` of Relay: `Handler<Invoice, Transaction, { event: EventInfo }>`.
 - **`look`** never runs twice at once for the same customer, so no older answer is saved after a newer one. Ten events that come before it starts are one look.
 - **`everyone`** gives the ids of all whom you follow: a list, a cursor or an async generator. Once a day each of them is looked at, whether something came or not. Your own table is enough to keep the copies right. Somebody new whose first event was lost is not in it, so when that matters, list them at the sender.
 - **`missed`** gives what Stripe itself has listed `since`, as Stripe lists it. It is asked for the names in `events`, and never for those in `follow`: for them there is `everyone`. What never came is done now, and you hear of it. What is older than `since` is left alone. The list may take an hour. `null` says that you can live without. Only who has such a list is asked for one, and today that is Stripe.
 
 A handler that is missing does not compile, and is told when the worker starts.
 
-**It may be faster than you.** Whoever sends a mail or takes money saves the id a moment later, and the webhook about it may be here before. That is not wrong, only too early: `later` tries again and costs no retry. Somebody else may use the same account, so do not wait forever. In a simulation [`Date` has to stand still too](testing.md#time).
+**It may be faster than you.** Whoever sends a mail or takes money saves the id a moment later, and the webhook about it may be here before. That is not wrong, only too early: `later` tries again and costs no retry. Somebody else may use the same account, so do not wait forever. In a simulation [`Date` has to stand still too](https://github.com/priemskiyyy/relay/blob/main/docs/testing.md#time).
 
 <!-- examples/webhooks/src/mails.ts -->
 
@@ -266,11 +266,11 @@ const webhooks = dock(senders, {
 
 - **`found`** means that something happened an hour ago or longer, and never came. When there are many, look at their page: the address may be switched off.
 - Without `onReceive`, `found` and `unavailable` go to the console, and once an hour a refusal that may be your mistake, such as a wrong secret. Some clients, such as Drizzle, write the whole webhook into the message of their error. When nobody may read that in your logs, say here what to print.
-- **A handler that gives up is not told here.** It is tried again 12 times in about 40 minutes, and then kept as failed. Nobody sends it again. The worker writes it to the console, or tells its `onError`: [what failed](care.md#what-failed).
+- **A handler that gives up is not told here.** It is tried again 12 times in about 40 minutes, and then kept as failed. Nobody sends it again. The worker writes it to the console, or tells its `onError`: [what failed](https://github.com/priemskiyyy/relay/blob/main/docs/care.md#what-failed).
 - **`again`**: how often everybody is looked at, and lost events are searched. `"1d"`.
-- **`keep`**: how long an event is known after it is done. `"90d"`, and at least a day and twice `again`. A search goes back no further, because what is forgotten would be done again. The row itself stays until you [`forget`](care.md#old-rows) it, with what the event said.
+- **`keep`**: how long an event is known after it is done. `"90d"`, and at least a day and twice `again`. A search goes back no further, because what is forgotten would be done again. The row itself stays until you [`forget`](https://github.com/priemskiyyy/relay/blob/main/docs/care.md#old-rows) it, with what the event said.
 - **`largest`**: bytes of a body. Dock stops reading there. Without it, each sender has its own: GitHub sends up to 25 MB, Linear 5, WhatsApp 3, Twilio 5 because it does not say, and all others may send a million bytes. How long a slow body may take is up to your server.
-- `retry` and `timeout` are those of [a job](jobs.md#lanes-retries-and-time). [`was`](care.md#another-name) is the name that these webhooks had among your jobs before.
+- `retry` and `timeout` are those of [a job](https://github.com/priemskiyyy/relay/blob/main/docs/jobs.md#lanes-retries-and-time). [`was`](https://github.com/priemskiyyy/relay/blob/main/docs/care.md#another-name) is the name that these webhooks had among your jobs before.
 
 ## When something is wrong
 
@@ -286,7 +286,7 @@ expect(failed[0]?.reason).toContain("stripe changed the shape of");
 await jobs.webhooks.replay();
 ```
 
-**What became of one?** [`relay why webhooks stripe:evt_1`](commands.md#why-a-job-does-not-run) says it.
+**What became of one?** [`relay why webhooks stripe:evt_1`](https://github.com/priemskiyyy/relay/blob/main/docs/commands.md#why-a-job-does-not-run) says it, with the command of Relay. The key of a webhook is its sender and its id, and never the id alone. A look at somebody whom you follow has the sender, the topic and the id: `relay why webhooks.follow stripe.customer:cus_1`.
 
 **You were away for days**, or begin with Dock and want what came before:
 
@@ -304,4 +304,4 @@ It goes back as far as `keep`.
 
 **During a deploy** a machine with the old version may take a webhook that only the new one knows. It leaves it to the others for an hour. A name that is new in `events` is searched from the next daily look on: what is older may have been done by another program.
 
-More: [the senders, and how to write one](webhook-senders.md), and [how to test all of this](webhook-testing.md). [The command](commands.md) sends one to your server on this machine.
+More: [the senders, and how to write one](webhook-senders.md), and [how to test all of this](webhook-testing.md). [The command `dock`](commands.md) sends one to your server on this machine.

@@ -7,7 +7,7 @@ sources:
   - src/utils/sender.ts
   - src/types/SenderSpec.ts
   - src/testing/testSender.ts
-  - priemskiyyy/relay:docs/webhook-senders.md
+  - priemskiyyy/dock:docs/webhook-senders.md
 requires:
   - take-webhooks
 ---

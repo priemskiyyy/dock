@@ -8,8 +8,8 @@ sources:
   - src/utils/follow.ts
   - src/types/DockOptions.ts
   - src/types/Note.ts
-  - priemskiyyy/relay:docs/webhooks.md
-  - priemskiyyy/relay:docs/webhook-senders.md
+  - priemskiyyy/dock:docs/webhooks.md
+  - priemskiyyy/dock:docs/webhook-senders.md
 ---
 
 # Taking webhooks
@@ -26,7 +26,7 @@ Dock is a part of Relay: `new Relay({ store, jobs: { webhooks: dock({ ... }) } }
 - A handler that fails is tried again 12 times in about 40 minutes, and then kept as failed. The worker writes that to `console.error`. When the app has an alarm, give the worker an `onError` and look for `during === "job"`.
 - Save with `finish((tx) => ...)`, so that your rows and the end of the job are one transaction.
 - When the webhook is about something that your app has just made, such as a mail or a payment, its id may not be saved yet. Answer with `later("10s")`, and with `fail` when the event is older than an hour.
-- GitHub never tries again by itself. Copy [`redeliver.ts`](https://github.com/priemskiyyy/relay/blob/main/examples/webhooks/src/redeliver.ts), which asks it every hour.
+- GitHub never tries again by itself. Copy [`redeliver.ts`](https://github.com/priemskiyyy/dock/blob/main/examples/webhooks/src/redeliver.ts), which asks it every hour.
 - With Stripe Connect, `missed` asks each connected account with `{ stripeAccount: account }` and gives `{ ...event, account }`. The list of the platform has only its own events. One that has disconnected answers with the code `account_invalid`: skip it, or the others are never asked.
 - Give a list of Stripe back without `await`. Awaited, it is only the first page.
 - Never write a secret into the code, a test or a message. Read it from the environment, and let the app fail at the start when it is missing.
